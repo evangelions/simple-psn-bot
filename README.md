@@ -110,7 +110,7 @@ You should see something like:
 Starting...
 
 Online:   YourBot#1234
-PSN:      ok
+NPSSO:      Valid
 Commands: /psn, /hex, /change-env, /add-op, /list-ops
 ```
 
