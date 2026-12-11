@@ -424,6 +424,8 @@ async def on_ready():
     print("\033[38;5;208mActive Slash Commands:  /psn, /hex, /change-env, /add-op, /list-ops\033[0m")
 
 @tree.command(name="psn",description="Full PSN profile lookup")
+@app_commands.allowed_contexts(guilds=True,dms=True,private_channels=True)
+@app_commands.allowed_installs(guilds=True,users=True)
 @app_commands.describe(username="PSN Online ID")
 async def psn_cmd(interaction:discord.Interaction,username:str):
     global psn
@@ -612,6 +614,8 @@ async def psn_cmd(interaction:discord.Interaction,username:str):
         else: await interaction.followup.send("⚠️ temporary issue, try again")
 
 @tree.command(name="hex",description="Get only the Account ID hex for a PSN username")
+@app_commands.allowed_contexts(guilds=True,dms=True,private_channels=True)
+@app_commands.allowed_installs(guilds=True,users=True)
 @app_commands.describe(username="PSN Online ID")
 async def hex_cmd(interaction:discord.Interaction,username:str):
     await interaction.response.defer(thinking=True)
